@@ -1,0 +1,86 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Evolución del AVE, 1992–2026</title>
+<meta name="claude:search" content="Mapa interactivo de la expansión de la alta velocidad ferroviaria en España desde 1992 hasta 2026. Se recorre año a año con un deslizador o una animación y se ven los tramos nuevos, las ciudades conectadas y las obras pendientes.">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#eef1f4;--land:#fff;--pt:#e3e7ec;--ink:#17202b;--mut:#5b6775;--line:#70206f;--new:#e8590c;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#141a22;--land:#222b36;--pt:#1a212b;--ink:#e8edf3;--mut:#9aa7b6;--line:#d48ad3;--new:#ff8a3d}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#141a22;--land:#222b36;--pt:#1a212b;--ink:#e8edf3;--mut:#9aa7b6;--line:#d48ad3;--new:#ff8a3d}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Barlow,system-ui,sans-serif}
+main{max-width:1100px;margin:auto;padding:16px;display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1fr);gap:8px 24px}
+h1{grid-column:1/-1;margin:0;font:700 2rem/1.1 'Barlow Condensed',sans-serif}
+svg{width:100%;height:auto;display:block}
+#year{font:700 6rem/1 'Barlow Condensed',sans-serif;font-variant-numeric:tabular-nums}
+.ctl{grid-column:1/-1;display:flex;gap:12px;align-items:center}
+input{flex:1;accent-color:var(--line);min-width:0}
+button{font:600 1rem Barlow,sans-serif;background:var(--ink);color:var(--bg);border:0;border-radius:4px;padding:8px 16px;min-width:110px}
+ul{padding-left:18px}li{margin-bottom:6px}p,.n{color:var(--mut);font-size:.9rem}
+path.s{fill:none;stroke:var(--line);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+path.new{stroke:var(--new);stroke-width:8}path.ap{stroke-dasharray:14 9}path.ob{stroke:var(--mut);stroke-width:4;stroke-dasharray:3 10}
+circle{fill:var(--land);stroke:var(--ink);stroke-width:2.5}
+text{font:600 19px Barlow,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--land);stroke-width:4px}
+@media(max-width:700px){main{grid-template-columns:1fr}#year{font-size:4rem}text{font-size:27px}}
+#box{position:relative;align-self:start}#pop{position:absolute;background:var(--ink);color:var(--bg);padding:6px 12px;border-radius:4px;font-weight:600;white-space:nowrap}[hidden]{display:none}[data-n]{cursor:pointer}
+path.fo,path.fp{stroke:#0b8f87;stroke-width:5}path.fo{stroke-dasharray:18 8}path.fp{stroke-dasharray:3 10}
+</style></head><body><main>
+<h1>La alta velocidad en España, año a año</h1>
+<div id="box"><svg id="map" viewBox="0 0 1030 830" role="img" aria-label="Mapa de la red de alta velocidad"></svg><div id="pop" role="status" hidden></div></div>
+<aside><div id="year" aria-live="polite"></div><strong id="count"></strong><ul id="news"></ul>
+<p>Naranja: abierto ese año. Trazo discontinuo: altas prestaciones (Extremadura, Santiago–Vigo, Sevilla–Cádiz). Puntos grises (2026): en obras. Verde azulado: futuro. Pulsa una estación para ver su nombre.</p>
+<p>Trazados esquemáticos entre ciudades. Datos revisados en diciembre de 2026.</p></aside>
+<div class="ctl"><button id="play">Reproducir</button><input id="r" type="range" min="1992" max="2027" value="1992" aria-label="Año"></div>
+</main><script>
+const G={"es":"M857,543L856,544L851,543L843,543L843,539L844,536L845,533L850,539L857,540L857,543ZM976,431L984,434L991,431L996,432L1000,434L1001,440L997,447L992,454L988,462L984,471L977,477L971,480L957,473L950,471L948,469L946,459L942,456L937,454L933,457L927,462L924,457L919,456L917,453L917,449L949,425L958,419L977,413L980,414L978,418L978,419L980,421L980,424L977,426L976,431ZM1064,426L1063,427L1039,415L1032,414L1030,412L1030,406L1031,404L1046,403L1059,407L1066,418L1066,420L1064,426ZM846,518L843,524L832,522L829,520L831,513L835,512L835,507L839,502L855,498L859,501L860,506L850,517L846,518ZM598,69L598,73L601,78L604,79L611,82L616,82L623,83L627,86L628,90L626,95L624,99L622,103L624,105L626,106L629,107L630,106L632,104L634,100L636,100L636,102L637,104L645,108L664,115L671,115L677,116L679,119L691,130L693,130L699,130L705,129L709,127L712,127L716,130L720,131L725,135L729,140L732,141L751,138L755,141L759,141L764,140L775,141L784,141L785,140L785,130L787,126L789,125L794,126L813,132L820,136L828,139L834,139L839,141L845,150L844,155L844,157L845,160L845,164L846,166L849,167L853,166L857,164L864,160L866,160L878,164L883,167L885,171L887,174L891,175L896,171L904,168L917,171L932,175L938,176L939,174L940,171L942,169L946,169L951,167L957,164L963,163L969,165L977,167L981,167L983,173L987,176L989,181L982,184L978,184L977,194L978,196L982,199L983,202L984,216L977,224L965,233L912,263L900,278L895,281L855,290L828,300L814,304L798,321L790,328L796,330L804,338L801,341L791,347L786,349L783,348L781,349L763,378L747,399L739,409L730,422L710,458L710,468L720,504L725,513L733,521L747,528L751,534L746,540L731,551L706,566L696,578L693,590L686,595L683,611L679,621L678,625L673,633L672,639L680,647L676,650L672,652L664,653L634,654L610,671L598,687L587,715L574,732L568,736L559,728L547,727L536,729L531,735L522,738L513,736L494,734L486,734L472,739L461,736L442,734L401,738L396,740L391,747L377,759L357,760L339,768L335,773L327,786L325,796L323,797L321,794L318,795L317,803L310,806L304,807L290,801L279,792L273,791L263,777L258,767L255,757L256,754L255,750L246,746L244,737L251,725L256,720L259,719L251,719L245,727L238,715L208,691L210,685L210,682L205,688L201,690L186,689L168,692L163,667L161,658L161,651L165,637L170,631L177,619L185,609L194,607L197,605L201,598L202,591L201,591L191,592L173,564L173,560L176,553L177,545L178,538L182,533L189,527L196,519L199,511L199,504L196,499L186,496L176,476L173,463L171,462L165,456L159,446L158,444L164,442L190,442L196,440L196,439L201,430L206,416L207,408L205,404L197,396L197,393L198,389L203,385L210,380L214,376L213,372L211,369L210,366L212,362L212,348L213,345L212,332L210,322L205,309L206,306L208,304L216,299L223,288L233,280L245,273L253,265L257,258L260,257L259,254L257,250L252,246L246,244L239,244L234,243L233,240L233,231L233,223L232,219L228,216L222,217L216,214L212,214L209,215L197,215L192,213L188,212L186,213L184,215L184,217L183,220L178,224L168,227L160,226L152,224L150,223L146,221L130,223L129,222L123,225L115,229L111,229L109,228L109,226L105,220L106,217L113,208L112,206L109,203L107,199L106,197L102,196L98,199L81,203L78,205L70,209L63,216L57,217L55,215L55,199L63,189L70,183L67,181L60,182L60,177L64,174L67,169L63,166L60,163L60,154L61,150L60,146L47,152L43,151L43,144L51,133L52,130L43,129L36,123L32,119L28,112L28,106L32,93L39,89L44,86L56,77L71,78L81,76L90,71L95,70L103,66L103,60L100,56L103,52L112,47L122,41L134,39L146,33L154,37L161,36L169,40L179,50L194,55L207,51L228,51L239,52L259,50L270,50L287,45L301,52L328,55L344,60L389,68L405,69L428,64L437,60L446,62L459,58L466,59L474,65L502,73L510,66L515,65L536,69L556,77L567,78L583,75L595,70L598,69Z","pt":"M63,216L70,209L78,205L81,203L98,199L102,196L106,197L107,199L109,203L112,206L113,208L106,217L105,220L109,226L109,228L111,229L115,229L123,225L129,222L130,223L146,221L150,223L152,224L160,226L168,227L178,224L183,220L184,217L184,215L186,213L188,212L192,213L197,215L209,215L212,214L216,214L222,217L228,216L232,219L233,223L233,231L233,240L234,243L239,244L246,244L252,246L257,250L259,254L260,257L257,258L253,265L245,273L233,280L223,288L216,299L208,304L206,306L205,309L210,322L212,332L213,345L212,348L212,362L210,366L211,369L213,372L214,376L210,380L203,385L198,389L197,393L197,396L205,404L207,408L206,416L201,430L196,439L196,440L190,442L164,442L158,444L159,446L165,456L171,462L173,463L176,476L186,496L196,499L199,504L199,511L196,519L189,527L182,533L178,538L177,545L176,553L173,560L173,564L191,592L201,591L202,591L201,598L197,605L194,607L185,609L177,619L170,631L165,637L161,651L161,658L163,667L168,692L161,693L135,709L127,709L112,702L86,700L77,698L66,703L58,702L51,708L46,707L52,693L60,667L60,651L62,637L60,623L55,614L61,592L60,580L55,565L71,568L66,562L61,558L57,559L52,559L39,565L32,566L30,565L30,556L27,544L32,541L39,540L44,535L48,530L46,520L51,510L62,502L56,503L49,508L39,526L36,536L27,539L19,540L15,539L10,537L9,530L10,525L13,514L14,499L19,485L19,482L17,476L22,471L27,467L35,456L46,428L59,398L57,395L55,392L56,384L63,349L66,345L70,335L71,318L72,307L72,301L71,295L66,282L61,254L60,245L65,240L58,240L55,233L55,227L63,216Z"};
+// ciudad: [lon,lat,etiqueta dx,dy] ; sin etiqueta = punto de paso
+const C={Madrid:[-3.7,40.42,-84,6],'Ciudad Real':[-3.93,38.99],Puertollano:[-4.11,38.69],'Córdoba':[-4.78,37.89,-84,0],Sevilla:[-5.98,37.39,-72,8],Guadalajara:[-3.17,40.63],Calatayud:[-1.64,41.35],Zaragoza:[-.88,41.65,-30,-14],Lleida:[.62,41.62,-22,-14],Huesca:[-.41,42.14,-30,-10],Toledo:[-4.02,39.86,-66,14],Tarragona:[1.25,41.12,-30,28],Antequera:[-4.56,37.02],'Málaga':[-4.42,36.72,-32,28],Segovia:[-4.12,40.95,-84,6],Valladolid:[-4.73,41.65,-106,6],Barcelona:[2.17,41.39,8,24],Cuenca:[-2.13,40.07,-28,-12],Valencia:[-.38,39.47,12,6],Albacete:[-1.86,38.99,-42,26],Ourense:[-7.86,42.34,-20,28],Santiago:[-8.54,42.88,10,8],'A Coruña':[-8.41,43.37,-40,-14],Girona:[2.82,41.98,12,0],Figueres:[2.96,42.27],Francia:[2.86,42.46],Alicante:[-.48,38.35,12,12],Palencia:[-4.53,42.01],'León':[-5.57,42.6,-58,6],Olmedo:[-4.68,41.29],Zamora:[-5.75,41.5,-78,8],'Castellón':[-.04,39.99,12,4],Granada:[-3.6,37.18,12,8],Pedralba:[-6.57,42.05],Elche:[-.7,38.27],Orihuela:[-.94,38.08],Murcia:[-1.13,37.98,-30,28],Burgos:[-3.7,42.34,-20,-12],Asturias:[-5.84,43.36,-34,-14],Plasencia:[-6.09,40.03,-30,-12],'Cáceres':[-6.37,39.47,-78,6],'Mérida':[-6.34,38.92],Badajoz:[-6.97,38.88,-40,28],'Almería':[-2.46,36.84,10,20],Vitoria:[-2.67,42.85],Bilbao:[-2.93,43.26,-44,-14],'San Sebastián':[-1.98,43.32,-20,-14],Pontevedra:[-8.64,42.43],Vigo:[-8.72,42.24,-52,14],Jerez:[-6.13,36.69],'Cádiz':[-6.29,36.53,-64,8],
+Reinosa:[-4.14,43],Santander:[-3.81,43.46,-40,-14],Pamplona:[-1.64,42.82,12,4],'Castejón':[-1.69,42.17],'Logroño':[-2.45,42.47,-72,14],Teruel:[-1.11,40.34,12,6],Sagunto:[-.27,39.68],'Xàtiva':[-.52,38.99],Lorca:[-1.7,37.67],Algeciras:[-5.45,36.13,12,6],Huelva:[-6.95,37.26,-66,10],'Jaén':[-3.79,37.77,12,4],Talavera:[-4.83,39.96],Lisboa:[-9.14,38.72,-24,30],Faro:[-7.93,37.02,-22,28],Porto:[-8.61,41.15,12,6]};
+const FULL={Santiago:'Santiago de Compostela',Tarragona:'Camp de Tarragona',Asturias:'Oviedo (Asturias)',Pedralba:'Sanabria AV (Pedralba)',Jerez:'Jerez de la Frontera',Talavera:'Talavera de la Reina',Antequera:'Antequera-Santa Ana',Francia:'Frontera francesa'};
+// [año, texto, recorrido, clase]
+const S=[
+[1992,'Madrid – Sevilla, la primera línea',['Madrid','Ciudad Real','Puertollano','Córdoba','Sevilla']],
+[2003,'Madrid – Zaragoza – Lleida',['Madrid','Guadalajara','Calatayud','Zaragoza','Lleida']],
+[2005,'Zaragoza – Huesca',['Zaragoza','Huesca']],[2005,'Ramal a Toledo',['Madrid','Toledo']],
+[2006,'Lleida – Camp de Tarragona',['Lleida','Tarragona']],[2006,'Córdoba – Antequera',['Córdoba','Antequera']],
+[2007,'Antequera – Málaga',['Antequera','Málaga']],[2007,'Madrid – Segovia – Valladolid',['Madrid','Segovia','Valladolid']],
+[2008,'Llegada a Barcelona',['Tarragona','Barcelona']],
+[2010,'Madrid – Cuenca – Valencia',['Madrid','Cuenca','Valencia']],[2010,'Ramal a Albacete',['Cuenca','Albacete']],[2010,'Figueres – Francia',['Figueres','Francia']],
+[2011,'Ourense – Santiago – A Coruña',['Ourense','Santiago','A Coruña']],
+[2013,'Barcelona – Girona – Figueres',['Barcelona','Girona','Figueres']],[2013,'Albacete – Alicante',['Albacete','Alicante']],
+[2015,'Valladolid – Palencia – León',['Valladolid','Palencia','León']],[2015,'Olmedo – Zamora',['Segovia','Olmedo','Zamora']],
+[2018,'Valencia – Castellón (tercer carril)',['Valencia','Castellón']],
+[2019,'Antequera – Granada',['Antequera','Granada']],
+[2020,'Zamora – Pedralba de la Pradería',['Zamora','Pedralba']],
+[2021,'Pedralba – Ourense: AVE a Galicia',['Pedralba','Ourense']],[2021,'Alicante – Elche – Orihuela',['Alicante','Elche','Orihuela']],
+[2022,'Venta de Baños – Burgos',['Palencia','Burgos']],[2022,'Orihuela – Murcia',['Orihuela','Murcia']],
+[2023,'Variante de Pajares: Asturias',['León','Asturias']],[2023,'Plasencia – Badajoz (altas prestaciones)',['Plasencia','Cáceres','Mérida','Badajoz'],'ap'],
+[2015,'Santiago de Compostela – Vigo (Eje Atlántico)',['Santiago','Pontevedra','Vigo'],'ap'],[2015,'Sevilla – Cádiz (línea renovada)',['Sevilla','Jerez','Cádiz'],'ap']];
+// en obras
+const OB=[['Murcia','Lorca','Almería'],['Burgos','Vitoria','Bilbao'],['Vitoria','San Sebastián']];
+// en estudio o proyecto
+const PR=[['Palencia','Reinosa','Santander'],['Zaragoza','Castejón','Pamplona','Vitoria'],['Castejón','Logroño'],['Zaragoza','Teruel','Sagunto'],['Castellón','Tarragona'],['Valencia','Xàtiva','Alicante'],['Almería','Granada'],['Antequera','Algeciras'],['Córdoba','Jaén'],['Sevilla','Huelva','Faro'],['Madrid','Toledo','Talavera','Plasencia'],['Badajoz','Lisboa'],['Vigo','Porto']];
+const xy=n=>[(C[n][0]+9.6)*76.6,(44.1-C[n][1])*100];
+const d=a=>'M'+a.map(n=>xy(n).join(',')).join('L');
+const $=i=>document.getElementById(i);
+function draw(){
+ const y=+$('r').value;let h=`<path d="${G.pt}" fill="var(--pt)"/><path d="${G.es}" fill="var(--land)" stroke="var(--mut)"/>`;
+ const on=S.filter(s=>s[0]<=y),cities=new Set(on.flatMap(s=>s[2]));
+ const F=y==2027,fut=(l,c,t)=>l.map(a=>{a.forEach(n=>F&&cities.add(n));return `<path class="s ${c}" d="${d(a)}"><title>${t}: ${a.join(' – ')}</title></path>`}).join('');
+ if(y==2026)h+=fut(OB,'ob','En obras');
+ if(F)h+=fut(OB,'fo','En obras')+fut(PR,'fp','En estudio o proyecto');
+ h+=[...on].sort((a,b)=>(a[0]==y)-(b[0]==y)).map(s=>`<path class="s ${s[3]||''} ${s[0]==y?'new':''}" d="${d(s[2])}"><title>${s[1]} (${s[0]})</title></path>`).join('');
+ cities.forEach(n=>{const[x,v]=xy(n),c=C[n];const f=FULL[n]||n;h+=`<circle data-n="${f}" tabindex="0" role="button" aria-label="${f}" cx="${x}" cy="${v}" r="${c[2]!=null?7:6}"/>`+(c[2]!=null?`<text data-n="${f}" x="${x+c[2]}" y="${v+c[3]}">${n=='Santiago'?f:n}</text>`:'')});
+ $('map').innerHTML=h;$('year').textContent=F?'Futuro':y;$('pop').hidden=true;
+ const k=[...cities].filter(n=>n!='Francia').length;$('count').textContent=k+' localidades en el mapa';
+ const nw=S.filter(s=>s[0]==y);
+ if(F){$('news').innerHTML='<li>Trazo largo: en obras (Murcia–Almería, Y vasca y Burgos–Vitoria)</li><li>Puntos: en estudio o proyecto, sin fecha firme</li>';return}
+ $('news').innerHTML=nw.length?nw.map(s=>`<li>${s[1]}</li>`).join(''):'<li class="n">Sin aperturas destacadas este año.</li>';
+}
+let t;const stop=()=>{clearInterval(t);t=0;$('play').textContent='Reproducir'};
+$('r').oninput=()=>{stop();draw()};
+$('play').onclick=()=>{if(t)return stop();if($('r').value==2027){$('r').value=1992;draw()}$('play').textContent='Pausar';t=setInterval(()=>{$('r').value++;draw();if($('r').value==2027)stop()},900)};
+const show=e=>{const el=e.target.closest('[data-n]'),p=$('pop');if(!el){p.hidden=true;return}
+ const b=el.getBoundingClientRect(),o=$('box').getBoundingClientRect();p.textContent=el.dataset.n;p.hidden=false;
+ p.style.left=Math.max(0,Math.min(b.left-o.left,o.width-p.offsetWidth))+'px';p.style.top=Math.max(0,b.top-o.top-p.offsetHeight-8)+'px'};
+$('map').onclick=show;$('map').onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();show(e)}if(e.key=='Escape')$('pop').hidden=true};
+draw();
+</script></body></html>
